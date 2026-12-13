@@ -1,0 +1,917 @@
+/* =========================================================
+   ARTORO LP
+   ・色や文字サイズは :root の「変数」にまとめてあります。
+     ここを変えるとページ全体に反映されます。
+   ========================================================= */
+
+:root {
+  --red: #ff0000;
+  --black: #121212;
+  --gray: #5b5b5b;
+  --note: #7a7a7a;
+  --white: #ffffff;
+  --pink: #ffd9d9;        /* 赤背景の上の小さい文字 */
+
+  --radius-section: 40px; /* セクション上の角丸 */
+  --side: 32px;           /* 左右の余白 */
+
+  /* アニメーションの速さ・動き方 */
+  --duration: 0.9s;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); /* 最初速く、最後ふわっと止まる */
+}
+
+/* ---------- 基本 ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { background: #efefef; overflow-x: hidden; }
+
+body {
+  margin: 0 auto;
+  max-width: 480px;            /* PCで見てもスマホ幅で中央に表示 */
+  background: var(--white);
+  color: var(--black);
+  font-family: "Noto Sans JP", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+p, h1, h2, h3 { margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+.inner { padding: 0 var(--side); text-align: center; }
+
+.section--red {
+  background: var(--red);
+  color: var(--white);
+  border-radius: var(--radius-section) var(--radius-section) 0 0;
+}
+
+/* ---------- 見出し（ABOUT / HOW TO USE / TRY IT!） ---------- */
+.heading { margin-bottom: 32px; }
+.heading__sub {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.heading__title {
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.heading--red { color: var(--red); }
+
+/* ---------- ボタン・ストアバッジ ---------- */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.dl-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 248px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.dl-btn:hover { transform: translateY(-2px); opacity: 0.85; }
+
+.stores { display: flex; gap: 10px; justify-content: center; }
+.stores img { height: 36px; width: auto; }
+
+.note {
+  max-width: 280px;
+  font-size: 9px;
+  line-height: 1.6;
+  color: var(--note);
+  text-align: left;
+}
+.note--light { color: var(--pink); }
+
+/* ---------- 01 ファーストビュー ---------- */
+.fv { padding: 64px 0 72px; overflow: hidden; }
+.fv__catch {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--red);
+}
+.fv__title {
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--red);
+}
+.fv__img {
+  width: 122%;          /* 画面より少し大きくして、左右にはみ出させる */
+  margin: 8px -11% 8px;
+}
+.fv__img img { width: 100%; }
+.fv__lead {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  color: var(--red);
+  margin-bottom: 40px;
+}
+
+/* ---------- 02 ABOUT ---------- */
+.about { padding: 72px 0 96px; }
+.about__text {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  margin-bottom: 32px;
+}
+
+/* 横スワイプ（scroll-snap：指を離すとピタッと止まる） */
+.carousel__track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0 calc(50% - 120px);  /* 1枚目が真ん中に来るように */
+  scrollbar-width: none;
+  position: relative;           /* ドット切り替えの位置計算用 */
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__item {
+  flex: 0 0 240px;
+  margin: 0;
+  scroll-snap-align: center;
+}
+.carousel__item img {
+  width: 223px;
+  margin: 0 auto;
+}
+
+/* 画面の下の説明
+   ・ページ全体と同じく中央ぞろえ
+   ・番号はボタンと同じ「白いピル型」のラベルにして、ブランドの形をそろえる
+   ・今見ている画面以外は少し薄くして、1枚ずつ読めるようにする */
+.carousel__item {
+  opacity: 0.45;
+  transform: scale(0.94);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.carousel__item.is-current {
+  opacity: 1;
+  transform: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 24px;
+  text-align: center;
+  opacity: 0;                    /* となりの画面の説明は隠して、読む文章を1つにしぼる */
+  transition: opacity 0.4s var(--ease);
+}
+.carousel__item.is-current .step { opacity: 1; }
+.step__num {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}
+.step__title {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+.step__text {
+  margin-top: 8px;
+  max-width: 236px;
+  word-break: auto-phrase;       /* 日本語を文節で改行（対応ブラウザのみ） */
+  text-wrap: balance;            /* 行の長さをそろえて、1文字だけの行を防ぐ */
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+.dots { display: flex; justify-content: center; gap: 8px; margin-top: 32px; }
+.dot {
+  width: 7px; height: 7px;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  border-radius: 50%;
+  background: var(--white);
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+.dot.is-active { opacity: 1; }
+
+/* ---------- 03 HOW TO USE ---------- */
+.how-wrap { background: var(--red); }   /* 白い角丸の後ろを赤にする */
+.how {
+  background: var(--white);
+  border-radius: var(--radius-section) var(--radius-section) 0 0;
+  padding: 72px 0 96px;
+}
+.how .heading { margin-bottom: 48px; }
+
+.feature { text-align: left; }
+.feature + .feature { margin-top: 48px; }
+.feature__img {
+  width: 100%;
+  aspect-ratio: 311 / 177;
+  object-fit: cover;
+  border-radius: 24px;
+  margin-bottom: 16px;
+}
+.feature__num {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+.feature__title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+.feature__text {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  color: var(--gray);
+}
+
+/* ---------- 04 TRY IT ---------- */
+.try { padding: 72px 0 32px; margin-top: -1px; }
+.try .heading { margin-bottom: 24px; }
+.try__img { margin-bottom: 24px; }
+.try__img img { width: 100%; }
+.try__brand { margin-bottom: 32px; }
+.try__brand p {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.try__brand img { margin: 0 auto; }
+.copyright {
+  margin-top: 32px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--pink);
+}
+
+
+/* =========================================================
+   アニメーション
+   ---------------------------------------------------------
+   ① ページを開いたとき（load-〇〇）
+      → 読み込みが終わると <body> に .is-loaded がつき、順番に表示。
+        順番は HTML の style="--delay: 0.3s" で調整できます。
+
+   ② スクロールしたとき（fade-〇〇）
+      → 画面に入ると JS が .is-visible をつけて表示。
+   ========================================================= */
+
+/* ---- ① ページを開いたとき ---- */
+.load-fade,
+.load-zoom {
+  opacity: 0;
+  transition:
+    opacity var(--duration) var(--ease) var(--delay, 0s),
+    transform var(--duration) var(--ease) var(--delay, 0s);
+}
+.load-fade { transform: translateY(24px); }   /* 下から */
+.load-zoom { transform: scale(0.92); }        /* 少し小さい状態から */
+
+.is-loaded .load-fade,
+.is-loaded .load-zoom {
+  opacity: 1;
+  transform: none;
+}
+
+/* ファーストビューの画像は、出たあとゆっくり浮遊させる */
+.is-loaded .fv__img img {
+  animation: float 5s ease-in-out 1.6s infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* TRY IT! のスマホ画像も、出たあとゆっくり浮遊させる
+   （少しタイミングをずらして、FVと同じ動きに見えすぎないように） */
+.try__img.is-visible img {
+  animation: float 5s ease-in-out 1s infinite;
+}
+
+/* ---- ② スクロールしたとき ---- */
+.fade-up,
+.fade-zoom,
+.fade-left {
+  opacity: 0;
+  transition:
+    opacity var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+.fade-up   { transform: translateY(32px); }  /* 下からふわっと */
+.fade-zoom { transform: scale(0.94); }       /* 少し小さい状態から */
+.fade-left { transform: translateX(60px); }  /* 右からスライド */
+
+.fade-up.is-visible,
+.fade-zoom.is-visible,
+.fade-left.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 「動きを減らす」設定の人には、アニメーションなしで表示 */
+@media (prefers-reduced-motion: reduce) {
+  .load-fade, .load-zoom, .fade-up, .fade-zoom, .fade-left {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .is-loaded .fv__img img,
+  .try__img.is-visible img { animation: none; }
+}
+
+
+/* =========================================================
+   PC表示（画面幅 1024px 以上）
+   ---------------------------------------------------------
+   ・真ん中：スマホのデザインのまま（幅 --col）
+   ・左：ロゴとダウンロード
+   ・右：各セクションへのメニュー
+   ・背景：赤 ＋ 円と筆の模様
+   位置の数字は Figma の Desktop（1440px幅）をもとに vw で指定しています。
+   （1vw ＝ 画面幅の1%。画面が大きくなると模様も一緒に大きくなります）
+   ========================================================= */
+
+/* スマホのときは PC用パーツを隠す */
+.pc-bg,
+.pc-logo,
+.pc-side { display: none; }
+
+/* メニューを押したとき、なめらかにスクロール */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* =========================================================
+   タブレット表示（iPadなど：画面幅 600px 〜 1023px）
+   ---------------------------------------------------------
+   PCと同じ「赤い背景の上に、スマホのデザインが乗っている」考え方。
+   ただ左右の幅が足りないので、
+   ・左のダウンロード → LPの中にあるボタンを使う（左のエリアは出さない）
+   ・右のメニュー     → 上のヘッダーに横並びで置く
+   ・LPは少し広めの幅にして、上の角を丸めて「カード」のように見せる
+   ========================================================= */
+@media (min-width: 600px) and (max-width: 1023px) {
+  :root {
+    --col: min(520px, calc(100vw - 96px)); /* 真ん中の幅 */
+    --header-h: 80px;
+    --deco: #fc3434;
+  }
+
+  html { background: var(--red); }
+
+  body {
+    width: var(--col);
+    max-width: none;
+    margin-top: var(--header-h);
+    border-radius: 32px 32px 0 0;
+    overflow: clip;               /* 上の角丸からはみ出さないように */
+  }
+
+  .fv, .about, .how-wrap, .try {
+    position: relative;
+    z-index: 1;
+  }
+  .fv { background: var(--white); }
+
+  /* ---- 上のヘッダー（ロゴ＋メニュー） ---- */
+  .pc-side--right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-h);
+    padding: 0 32px;
+    background: var(--red);
+    z-index: 3;
+    color: var(--white);
+  }
+  .pc-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    top: 0;
+    left: 32px;
+    height: var(--header-h);
+    z-index: 4;
+    color: var(--white);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+  .pc-logo svg { width: 23px; height: 20px; }
+
+  .pc-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 24px;
+  }
+  .pc-nav li:first-child { display: none; } /* TOPはロゴで戻れるので省略 */
+  .pc-nav__link {
+    display: block;
+    position: relative;
+    padding: 6px 0;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+  }
+  .pc-nav__en {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+  .pc-nav__jp { display: none; }
+  /* 今いるセクションは下に線 */
+  .pc-nav__link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--white);
+    transform: translateX(-50%);
+    transition: width 0.3s var(--ease);
+  }
+  .pc-nav__link:hover,
+  .pc-nav__link.is-current { opacity: 1; }
+  .pc-nav__link.is-current::after { width: 100%; }
+
+  /* iPadではメニューはハンバーガーにまとめるので、横並びのメニューは隠す */
+  .pc-side--right .pc-nav { display: none; }
+
+  /* セクションへ飛んだとき、ヘッダーに隠れないように */
+  section { scroll-margin-top: var(--header-h); }
+
+  /* ---- 背景の模様（左右のすき間から見える位置に） ---- */
+  .pc-bg {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .pc-bg__circle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--deco);
+  }
+  .pc-bg__circle--1 { width: 34vw; height: 34vw; left: -22vw; top: 28vh; }
+  .pc-bg__circle--2 { width: 46vw; height: 46vw; right: -32vw; top: 10vh; }
+  .pc-bg__brush { position: absolute; height: auto; }
+  .pc-bg__brush--left  { width: 44vw; left: -26vw; bottom: -6vw; }
+  .pc-bg__brush--right { width: 40vw; right: -22vw; bottom: 4vh; }
+
+  .pc-bg__circle--1,
+  .pc-bg__brush--right { animation: float 7s ease-in-out infinite; }
+  .pc-bg__circle--2,
+  .pc-bg__brush--left  { animation: float 8s ease-in-out 1.5s infinite; }
+}
+
+/* 幅がせまめのタブレット（iPad mini 縦など）ではメニューの間隔をつめる */
+@media (min-width: 600px) and (max-width: 720px) {
+  .pc-nav { gap: 16px; }
+  .pc-nav__en { font-size: 13px; }
+}
+
+@media (min-width: 600px) and (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .pc-bg__brush, .pc-bg__circle { animation: none; }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --col: clamp(375px, 26vw, 440px);   /* 真ん中の幅 */
+    --side-w: calc((100vw - var(--col)) / 2);
+    --deco: #fc3434;                     /* 模様の色（少し明るい赤） */
+  }
+
+  html { background: var(--red); }
+
+  body {
+    width: var(--col);
+    max-width: none;
+    overflow-x: visible;
+  }
+
+  /* 真ん中のLPを、背景の模様より手前に */
+  .fv, .about, .how-wrap, .try {
+    position: relative;
+    z-index: 1;
+  }
+  .fv { background: var(--white); }
+
+  /* ---- 背景の模様 ---- */
+  .pc-bg {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .pc-bg__circle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--deco);
+  }
+  /* 四すみを模様で囲んで、真ん中・左右のコンテンツの周りは空けておく
+     左上：小さめの円（ロゴの後ろ）  右上：大きい円
+     左下：うずまきの筆            右下：ジグザグの筆 */
+  .pc-bg__circle--1 { width: 15.3vw; height: 15.3vw; left: -4.9vw;  top: -6.3vw; }
+  .pc-bg__circle--2 { width: 23.6vw; height: 23.6vw; right: -5.6vw; top: -10.4vw; }
+  .pc-bg__brush { position: absolute; height: auto; }
+  .pc-bg__brush--left  { width: 30.6vw; left: -2.8vw;  bottom: -6.9vw; }
+  .pc-bg__brush--right { width: 27.8vw; right: -4.9vw; bottom: -6.3vw; }
+
+  /* 模様もゆっくり浮遊させる（対角線どうしでタイミングをそろえる） */
+  .pc-bg__circle--1,
+  .pc-bg__brush--right { animation: float 7s ease-in-out infinite; }
+  .pc-bg__circle--2,
+  .pc-bg__brush--left  { animation: float 8s ease-in-out 1.5s infinite; }
+
+  /* ---- 左上のロゴ ---- */
+  .pc-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: fixed;
+    top: 24px;
+    left: 36px;
+    z-index: 2;
+    color: var(--white);
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---- 左右のエリア共通 ---- */
+  .pc-side {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: var(--side-w);
+    z-index: 2;
+    color: var(--white);
+  }
+  .pc-side--left  { left: 0; }
+  .pc-side--right { right: 0; }
+
+  /* 左：ロゴ・ボタン・ストアバッジ */
+  .pc-side__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .pc-side__logo { width: min(320px, 90%); }
+  .pc-side .note { max-width: 300px; }
+
+  /* 右：メニュー */
+  .pc-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .pc-nav__link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: relative;
+    padding-left: 28px;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+  }
+  /* 左の短い線（今いるセクションのときだけ伸びる） */
+  .pc-nav__link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 8px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--white);
+    transition: width 0.3s var(--ease);
+  }
+  .pc-nav__en {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .pc-nav__jp {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--pink);
+  }
+  .pc-nav__link:hover { opacity: 1; }
+  .pc-nav__link.is-current { opacity: 1; }
+  .pc-nav__link.is-current::before { width: 18px; }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .pc-bg__brush, .pc-bg__circle { animation: none; }
+}
+
+
+/* =========================================================
+   QRコードの小窓（モーダル）
+   ========================================================= */
+
+/* ボタンの見た目のリセット（<button> にブラウザが付ける枠などを消す） */
+.dl-btn,
+.store-btn {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.store-btn {
+  padding: 0;
+  background: none;
+  transition: transform 0.2s;
+}
+.store-btn:hover { transform: translateY(-2px); }
+
+.qr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  visibility: hidden;          /* 閉じているときは見えない＆押せない */
+  opacity: 0;
+  transition: opacity 0.4s var(--ease), visibility 0s 0.4s;
+}
+.qr-modal.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.4s var(--ease);
+}
+.qr-modal__bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 18, 18, 0.6);
+}
+.qr-modal__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(360px, 100%);
+  padding: 40px 32px 32px;
+  border-radius: 32px;
+  background: var(--white);
+  text-align: center;
+  transform: translateY(24px) scale(0.96);
+  transition: transform 0.5s var(--ease);
+}
+.qr-modal.is-open .qr-modal__panel { transform: none; }
+
+.qr-modal__label {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--red);
+}
+.qr-modal__title {
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--red);
+}
+.qr-modal__qr {
+  width: 200px;
+  height: 200px;
+  margin: 24px 0 16px;
+  border-radius: 16px;
+  object-fit: contain;
+}
+.qr-modal__text {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.8;
+  color: var(--gray);
+}
+.qr-modal__close {
+  margin-top: 24px;
+  width: 160px;
+  height: 44px;
+  border: 2px solid var(--black);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--black);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.qr-modal__close:hover { background: var(--black); color: var(--white); }
+
+@media (prefers-reduced-motion: reduce) {
+  .qr-modal, .qr-modal__panel { transition: none; }
+}
+
+
+/* =========================================================
+   展示用
+   ========================================================= */
+
+/* 先頭に戻すあいだは、アニメーションを一瞬止める（js/main.js の ⑥） */
+.is-resetting *,
+.is-resetting *::before,
+.is-resetting *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* 展示モード：文字の選択を防ぐ（js/main.js の EXHIBITION_MODE） */
+.is-exhibition {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+
+
+/* =========================================================
+   ハンバーガーメニュー（画面幅 1023px 以下）
+   ========================================================= */
+.menu-btn,
+.sp-menu { display: none; }
+
+@media (max-width: 1023px) {
+  .menu-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 60;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); /* 白い背景の上でも見えるように */
+    cursor: pointer;
+  }
+  .menu-btn__line {
+    display: block;
+    width: 20px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--red);
+    transition: transform 0.4s var(--ease), opacity 0.3s;
+  }
+  /* 開いているときは「×」に変形 */
+  .menu-btn[aria-expanded="true"] .menu-btn__line:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .menu-btn__line:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] .menu-btn__line:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+  /* ---- 開いたメニュー ---- */
+  .sp-menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: var(--red);
+    color: var(--white);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease), visibility 0s 0.4s;
+  }
+  .sp-menu.is-open {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.4s var(--ease);
+  }
+  .sp-menu__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+  .sp-menu__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    text-align: center;
+  }
+  .sp-menu__link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sp-menu__en {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .sp-menu__jp {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--pink);
+  }
+
+  /* 項目が上から順番にふわっと出てくる（--i が順番） */
+  .sp-menu li,
+  .sp-menu__dl {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  }
+  .sp-menu.is-open li,
+  .sp-menu.is-open .sp-menu__dl {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.1s + var(--i) * 0.06s);
+  }
+
+  /* メニューが開いている間は、うしろのページをスクロールさせない */
+  html.is-menu-open { overflow: hidden; }
+}
+
+/* iPad：ボタンをヘッダーの高さの真ん中にそろえる */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .menu-btn {
+    top: calc((var(--header-h) - 48px) / 2);
+    right: 32px;
+    box-shadow: none;
+  }
+  .pc-logo { z-index: 55; } /* メニューを開いても左上のロゴは見えたまま */
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .sp-menu, .sp-menu li, .sp-menu__dl, .menu-btn__line { transition: none; }
+}

@@ -1,0 +1,11 @@
+Figmaの「lp_修正版」ページにある「書き出し用（images）」セクションから
+書き出した画像を、このフォルダにそのまま入れてください。
+
+必要なファイル（16個）
+fv.png / how-01.png / how-02.png / how-03.png / try.png
+phone-01.png 〜 phone-05.png   ← ABOUTの使い方の流れ（5画面）
+badge-appstore.png / badge-googleplay.png / logo-white.png
+deco-left.svg / deco-right.svg  ← PC表示の背景の模様
+qr-prototype.png               ← ★プロトタイプのQRコード（自分で用意したものを、この名前で入れる）
+
+※ phone-home.png / phone-map.png はもう使わないので、消してOKです

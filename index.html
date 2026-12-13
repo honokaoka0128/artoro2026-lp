@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARTORO｜いつもの道を、美術館に。</title>
+  <meta name="description" content="すれ違うだけで、知らない誰かの作品が届く。ARTOROは、街の中でアートと出会うアプリ。">
+
+  <!-- フォント（fontsフォルダに同梱。オフラインの展示PCでも同じ見た目になる） -->
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==========================================================
+       PC用のパーツ（画面幅1024px以上のときだけ表示）
+       真ん中のLPはスマホのデザインのまま、左右に赤い背景を置く
+       ========================================================== -->
+
+  <!-- 背景の模様 -->
+  <div class="pc-bg" aria-hidden="true">
+    <span class="pc-bg__circle pc-bg__circle--1"></span>
+    <span class="pc-bg__circle pc-bg__circle--2"></span>
+    <img class="pc-bg__brush pc-bg__brush--left" src="images/deco-left.svg" alt="">
+    <img class="pc-bg__brush pc-bg__brush--right" src="images/deco-right.svg" alt="">
+  </div>
+
+  <!-- 左上のロゴ -->
+  <a class="pc-logo" href="#top" aria-label="ARTORO ページの先頭へ">
+    <svg width="27" height="23" viewBox="0 0 9 8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M8.15086 7.67589H4.92308C4.88276 7.21504 4.87644 6.71441 4.89646 6.23274C4.90516 6.23301 4.91412 6.23301 4.92308 6.23301C5.87218 6.23301 6.64131 5.46361 6.64131 4.51477C6.64131 3.97382 6.39152 3.49136 6.00076 3.17649C6.42446 2.50669 7.06264 1.8361 7.67341 1.39633C7.3314 1.95415 7.20229 2.64687 7.13457 2.90536C6.95434 3.59439 6.94986 4.07026 6.9886 4.82068C7.03392 5.69601 7.41361 6.67778 8.15086 7.67589Z" fill="white"/>
+      <path d="M6.01581 4.53612C6.01581 5.14715 5.52044 5.64252 4.90914 5.64252C4.29784 5.64252 3.80273 5.14715 3.80273 4.53612C3.80273 3.92508 4.2981 3.42971 4.90914 3.42971C5.52018 3.42971 6.01581 3.92508 6.01581 4.53612Z" fill="white"/>
+      <path d="M8.99828 0.00589511L8.98537 0.0132729L8.12427 0.567135C7.26555 1.14577 6.36599 1.84297 5.69276 2.62923C5.61424 2.72066 5.53862 2.81315 5.46563 2.90801C5.2912 2.84819 5.10386 2.81578 4.90913 2.81578C3.9603 2.81578 3.19116 3.58492 3.19116 4.53402C3.19116 5.27127 3.6557 5.90023 4.30784 6.14396C4.27438 6.65988 4.28202 7.17554 4.29651 7.69514L0 7.69462C0.232664 6.58874 0.692723 5.56639 1.32273 4.63889C1.61837 4.20413 1.94405 3.79308 2.30504 3.4147L2.41307 3.3014L2.68842 3.02631L2.80067 2.91907L2.84124 2.88113C3.87255 1.91701 5.15919 1.12363 6.48061 0.618516C7.28979 0.309175 8.12875 0.0975906 8.988 0.00115223C8.99854 -0.00280017 9.00039 0.00457764 8.99828 0.00589511Z" fill="white"/>
+    </svg>
+    <span>ARTORO</span>
+  </a>
+
+  <!-- 左側：ロゴとダウンロード -->
+  <aside class="pc-side pc-side--left">
+    <div class="pc-side__inner load-fade" style="--delay: 0.4s">
+      <img class="pc-side__logo" src="images/logo-white.png" alt="ARTORO" width="375" height="39">
+      <button type="button" class="dl-btn js-open-qr">アプリをダウンロード</button>
+      <div class="stores">
+        <button type="button" class="store-btn js-open-qr"><img src="images/badge-appstore.png" alt="App Storeからダウンロード" width="99" height="36"></button>
+        <button type="button" class="store-btn js-open-qr"><img src="images/badge-googleplay.png" alt="Google Playで手に入れよう" width="123" height="36"></button>
+      </div>
+      <p class="note note--light">
+        ※ Appleのロゴは、米国もしくはその他の国や地域におけるApple Inc.の商標です。Apple Storeは、Apple Inc.のサービスマークです。<br>
+        ※ Google PlayおよびGoogle Playロゴは、Google LLCの商標です。
+      </p>
+    </div>
+  </aside>
+
+  <!-- 右側：各セクションへのナビゲーション -->
+  <nav class="pc-side pc-side--right" aria-label="ページ内メニュー">
+    <ul class="pc-nav load-fade" style="--delay: 0.6s">
+      <li><a class="pc-nav__link" href="#top"><span class="pc-nav__en">TOP</span><span class="pc-nav__jp">トップ</span></a></li>
+      <li><a class="pc-nav__link" href="#about"><span class="pc-nav__en">ABOUT</span><span class="pc-nav__jp">ARTOROってなに？</span></a></li>
+      <li><a class="pc-nav__link" href="#how"><span class="pc-nav__en">HOW TO USE</span><span class="pc-nav__jp">ARTOROの使い方</span></a></li>
+      <li><a class="pc-nav__link" href="#try"><span class="pc-nav__en">TRY IT!</span><span class="pc-nav__jp">はじめてみよう</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- ========================================================== -->
+
+  <!-- ==========================================================
+       ハンバーガーメニュー（スマホ・iPadのときだけ表示：画面幅1023px以下）
+       ========================================================== -->
+  <button type="button" class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="sp-menu">
+    <span class="menu-btn__line"></span>
+    <span class="menu-btn__line"></span>
+    <span class="menu-btn__line"></span>
+  </button>
+
+  <div class="sp-menu" id="sp-menu" aria-hidden="true">
+    <nav class="sp-menu__inner" aria-label="メニュー">
+      <ul class="sp-menu__list">
+        <li style="--i: 0"><a class="sp-menu__link" href="#top"><span class="sp-menu__en">TOP</span><span class="sp-menu__jp">トップ</span></a></li>
+        <li style="--i: 1"><a class="sp-menu__link" href="#about"><span class="sp-menu__en">ABOUT</span><span class="sp-menu__jp">ARTOROってなに？</span></a></li>
+        <li style="--i: 2"><a class="sp-menu__link" href="#how"><span class="sp-menu__en">HOW TO USE</span><span class="sp-menu__jp">ARTOROの使い方</span></a></li>
+        <li style="--i: 3"><a class="sp-menu__link" href="#try"><span class="sp-menu__en">TRY IT!</span><span class="sp-menu__jp">はじめてみよう</span></a></li>
+      </ul>
+      <button type="button" class="dl-btn sp-menu__dl js-open-qr" style="--i: 4">アプリをダウンロード</button>
+    </nav>
+  </div>
+
+  <!-- ========================================================== -->
+
+  <!-- ============ 01 ファーストビュー ============ -->
+  <section class="fv" id="top">
+    <div class="inner">
+      <p class="fv__catch load-fade" style="--delay: 0.1s">いつもの道を、美術館に。</p>
+      <h1 class="fv__title load-fade" style="--delay: 0.3s">ARTORO</h1>
+    </div>
+
+    <div class="fv__img load-zoom" style="--delay: 0.6s">
+      <img src="images/fv.png" alt="ARTOROのアプリ画面と、額縁に入ったアート作品" width="456" height="354">
+    </div>
+
+    <div class="inner">
+      <p class="fv__lead load-fade" style="--delay: 1.0s">
+        すれ違うだけで、<br>
+        知らない誰かの作品が届く。<br>
+        ARTOROは、街の中でアートと出会うアプリ。
+      </p>
+
+      <div class="cta load-fade" style="--delay: 1.2s">
+        <button type="button" class="dl-btn js-open-qr">アプリをダウンロード</button>
+        <div class="stores">
+          <button type="button" class="store-btn js-open-qr"><img src="images/badge-appstore.png" alt="App Storeからダウンロード" width="99" height="36"></button>
+          <button type="button" class="store-btn js-open-qr"><img src="images/badge-googleplay.png" alt="Google Playで手に入れよう" width="123" height="36"></button>
+        </div>
+        <p class="note">
+          ※ Appleのロゴは、米国もしくはその他の国や地域におけるApple Inc.の商標です。Apple Storeは、Apple Inc.のサービスマークです。<br>
+          ※ Google PlayおよびGoogle Playロゴは、Google LLCの商標です。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 ABOUT ============ -->
+  <section class="about section--red" id="about">
+    <div class="inner">
+      <div class="heading fade-up">
+        <p class="heading__sub">ARTOROってなに？</p>
+        <h2 class="heading__title">ABOUT</h2>
+      </div>
+      <p class="about__text fade-up">
+        すれ違うだけで作品が届く<br>
+        アート発見アプリです。<br>
+        知らない誰かの作品と出会い、集めることで<br>
+        新しい発見や出会いを増やします。
+      </p>
+    </div>
+
+    <!-- 横にスワイプできるスマホ画面（使い方の流れ）
+         ★画面を増やすときは、<figure> 〜 </figure> のまとまりを1つコピーして、
+           画像のファイル名・番号・タイトル・説明文を書きかえるだけでOK。
+           下のドットは画面の数に合わせて自動で増えます。 -->
+    <div class="carousel fade-left">
+      <div class="carousel__track">
+        <figure class="carousel__item is-current">
+          <img src="images/phone-01.png" alt="ホーム画面：すれ違った人から届いた作品" width="206" height="420">
+          <figcaption class="step">
+            <span class="step__num">STEP 01</span>
+            <span class="step__title">ホーム</span>
+            <span class="step__text">すれ違った人のサムネが届く。横にスライドして、出会った作品を見られる。</span>
+          </figcaption>
+        </figure>
+        <figure class="carousel__item">
+          <img src="images/phone-02.png" alt="地図画面：作品と出会った場所がピンで表示される" width="206" height="420">
+          <figcaption class="step">
+            <span class="step__num">STEP 02</span>
+            <span class="step__title">地図</span>
+            <span class="step__text">右上のトグルで地図に切り替え。どこで出会ったかが作品のピンでわかる。</span>
+          </figcaption>
+        </figure>
+        <figure class="carousel__item">
+          <img src="images/phone-03.png" alt="相手の美術館の画面：壁に飾られた作品の一覧" width="206" height="420">
+          <figcaption class="step">
+            <span class="step__num">STEP 03</span>
+            <span class="step__title">相手の美術館</span>
+            <span class="step__text">作品をタップすると、相手の美術館へ。壁に飾られた作品から選ぶ。</span>
+          </figcaption>
+        </figure>
+        <figure class="carousel__item">
+          <img src="images/phone-04.png" alt="作品の詳細画面：「この作品をもらう」ボタン" width="206" height="420">
+          <figcaption class="step">
+            <span class="step__num">STEP 04</span>
+            <span class="step__title">作品をもらう</span>
+            <span class="step__text">気に入った作品を1点もらう。すれ違い1回につき1点。</span>
+          </figcaption>
+        </figure>
+        <figure class="carousel__item">
+          <img src="images/phone-05.png" alt="マイ美術館の画面：もらった作品の展示" width="206" height="420">
+          <figcaption class="step">
+            <span class="step__num">STEP 05</span>
+            <span class="step__title">マイ美術館</span>
+            <span class="step__text">もらった作品は「他人の作品」に。自分の展示室にも飾れる。</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="dots fade-up"></div>
+  </section>
+
+  <!-- ============ 03 HOW TO USE ============ -->
+  <div class="how-wrap">
+    <section class="how" id="how">
+      <div class="inner">
+        <div class="heading heading--red fade-up">
+          <p class="heading__sub">ARTOROの使い方</p>
+          <h2 class="heading__title">HOW TO USE</h2>
+        </div>
+
+        <article class="feature">
+          <img class="feature__img fade-zoom" src="images/how-01.png" alt="電車の中でARTOROを見ている様子" width="311" height="177">
+          <p class="feature__num fade-up">01</p>
+          <h3 class="feature__title fade-up">知らない作品と出会う</h3>
+          <p class="feature__text fade-up">アプリを入れたスマホを持って歩くだけで、すれ違った人と作品を自動で交換。通学の電車や授業の合間など、すき間時間にいつでも鑑賞できます。</p>
+        </article>
+
+        <article class="feature">
+          <img class="feature__img fade-zoom" src="images/how-02.png" alt="キャンパスでコレクションを見ている様子" width="311" height="177">
+          <p class="feature__num fade-up">02</p>
+          <h3 class="feature__title fade-up">出会いを、自分だけの記録に残す</h3>
+          <p class="feature__text fade-up">受け取った作品は、コレクションに自動で保存されます。作品の情報や作者のことに加えて、いつ・どのエリアで出会ったのかも記録されるので、マップを開けば、いつもの道が少しずつ自分だけの美術館になっていきます。</p>
+        </article>
+
+        <article class="feature">
+          <img class="feature__img fade-zoom" src="images/how-03.png" alt="ガチャで世界中の作品を受け取る画面" width="311" height="177">
+          <p class="feature__num fade-up">03</p>
+          <h3 class="feature__title fade-up">まだ見ぬ世界の作品と出会う</h3>
+          <p class="feature__text fade-up">ガチャを回すと世界中のクリエイターの作品がランダムで届きます。すれ違いでは出会えない遠くの街や国の作品も、ガチャならいつでもどこからでも受け取れます。</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 04 TRY IT ============ -->
+  <section class="try section--red" id="try">
+    <div class="inner">
+      <div class="heading fade-up">
+        <p class="heading__sub">ARTOROをはじめてみよう！</p>
+        <h2 class="heading__title">TRY IT!</h2>
+      </div>
+    </div>
+
+    <div class="try__img fade-zoom">
+      <img src="images/try.png" alt="ARTOROのアプリ画面" width="375" height="269">
+    </div>
+
+    <div class="inner">
+      <div class="try__brand fade-up">
+        <p>すれ違いアート交換アプリ</p>
+        <img src="images/logo-white.png" alt="ARTORO" width="375" height="39">
+      </div>
+
+      <div class="cta fade-up">
+        <button type="button" class="dl-btn js-open-qr">アプリをダウンロード</button>
+        <div class="stores">
+          <button type="button" class="store-btn js-open-qr"><img src="images/badge-appstore.png" alt="App Storeからダウンロード" width="99" height="36"></button>
+          <button type="button" class="store-btn js-open-qr"><img src="images/badge-googleplay.png" alt="Google Playで手に入れよう" width="123" height="36"></button>
+        </div>
+        <p class="note note--light">
+          ※ Appleのロゴは、米国もしくはその他の国や地域におけるApple Inc.の商標です。Apple Storeは、Apple Inc.のサービスマークです。<br>
+          ※ Google PlayおよびGoogle Playロゴは、Google LLCの商標です。
+        </p>
+      </div>
+
+      <p class="copyright">© 2026 ARTORO</p>
+    </div>
+  </section>
+
+  <!-- ============ QRコードの小窓（ダウンロードボタンを押すと開く） ============
+       展示中にページの外へ飛ばないように、ストアへは移動せず
+       プロトタイプのQRコードを表示します。
+       ★QRの画像は images/qr-prototype.png に入れてください。 -->
+  <div class="qr-modal" id="qr-modal" aria-hidden="true">
+    <div class="qr-modal__bg js-close-qr"></div>
+    <div class="qr-modal__panel" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+      <p class="qr-modal__label">PROTOTYPE</p>
+      <h2 class="qr-modal__title" id="qr-title">スマホで体験してみよう</h2>
+      <img class="qr-modal__qr" src="images/qr-prototype.png" alt="ARTOROのプロトタイプを開くQRコード" width="200" height="200">
+      <p class="qr-modal__text">スマホのカメラで読み取ると、<br>ARTOROのプロトタイプが開きます。</p>
+      <button type="button" class="qr-modal__close js-close-qr">とじる</button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
